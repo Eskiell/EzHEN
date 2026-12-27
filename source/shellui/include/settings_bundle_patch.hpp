@@ -11,6 +11,8 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
 General Public License for more details. */
 
 #pragma once
+#include <cstdint>
 
 /* Patch a decrypted NPXS40008 Settings RNPS payload in place. */
-void patch_settings_bundle(unsigned char *buffer, int size);
+void patch_settings_bundle(unsigned char *buffer, int size,
+                            uint32_t system_version = 0);

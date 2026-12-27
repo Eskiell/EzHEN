@@ -142,8 +142,9 @@ int ioctl_hook(int fd, unsigned long request, void *argp) {
                   "head=%02x %02x %02x %02x",
                   args->buffer, args->size, b0, b1, b2, b3);
       unsigned char *buffer = static_cast<unsigned char *>(args->buffer);
-      patch_settings_bundle(buffer, args->size);
-      patch_homeui_top_nav(buffer, &args->size, args->size);
+      const uint32_t system_version = ez::shellui::runtime().boot_sw.version;
+      patch_settings_bundle(buffer, args->size, system_version);
+      patch_homeui_top_nav(buffer, &args->size, args->size, system_version);
       ez::shellui::shellui_startup_on_rnps_bundle_decrypted();
   }
   return ret;

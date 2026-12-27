@@ -125,6 +125,11 @@ PROD_C_SRCS := \
 CHEAT_SUPPORT_SRCS := $(wildcard $(THIRD_PARTY_ROOT)/cheat_support/*.c)
 
 PROD_CXX_SRCS := \
+	$(REPO_ROOT)/source/shellui/src/hermes_image.cpp \
+	$(REPO_ROOT)/source/shellui/src/hermes_nav_patch.cpp \
+	$(REPO_ROOT)/source/shellui/src/hermes_patch_buffer.cpp \
+	$(REPO_ROOT)/source/shellui/src/settings_hermes_offsets.cpp \
+	$(REPO_ROOT)/source/shellui/src/settings_bundle_patch.cpp \
 	$(UTIL_ROOT)/source/cheats/json_cheat_parser.cpp \
 	$(UTIL_ROOT)/source/cheats/xml_cheat_parser.cpp \
 	$(UTIL_ROOT)/source/cheats/ps_game_patch_xml_parser.cpp \
@@ -200,6 +205,8 @@ TEST_C_SRCS := \
 	stubs/host_stubs.c
 
 TEST_CXX_SRCS := \
+	test_hermes_nav_patch.cpp \
+	test_settings_hermes_offsets.cpp \
 	test_cheat_parsers.cpp \
 	test_cheat_repository.cpp \
 	test_cheat_applier.cpp \
