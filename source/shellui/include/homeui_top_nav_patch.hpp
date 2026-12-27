@@ -15,6 +15,7 @@ along with this program; see the file COPYING. If not, see
 <http://www.gnu.org/licenses/>.  */
 
 #pragma once
+#include <cstdint>
 
 /*
  * HomeUI RNPS/Hermes top-nav patch:
@@ -32,4 +33,4 @@ along with this program; see the file COPYING. If not, see
 #endif
 
 void patch_homeui_top_nav(unsigned char *buffer, int *size_ptr,
-                          int buffer_capacity);
+                          int buffer_capacity, uint32_t system_version = 0);

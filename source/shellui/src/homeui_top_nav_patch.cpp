@@ -15,6 +15,7 @@ along with this program; see the file COPYING. If not, see
 <http://www.gnu.org/licenses/>.  */
 
 #include "homeui_top_nav_patch.hpp"
+#include "rnps_compatibility_policy.hpp"
 
 #if SHELLUI_HOMEUI_TOP_NAV_PATCH == 1
 
@@ -23,6 +24,7 @@ along with this program; see the file COPYING. If not, see
 #include "external_symbols.hpp"
 #include "hooked_funcs.hpp"
 #include "ipc.hpp"
+#include "hermes_nav_patch.hpp"
 #include <sha1.hpp>
 
 #include <atomic>
@@ -1064,7 +1066,7 @@ static bool patch_source_homeui_top_nav(const SourceBundleView &bundle,
 #endif /* SHELLUI_HOMEUI_TOP_NAV_PATCH == 1 */
 
 void patch_homeui_top_nav(unsigned char *buffer, int *size_ptr,
-                          int buffer_capacity) {
+                          int buffer_capacity, uint32_t system_version) {
 #if SHELLUI_HOMEUI_TOP_NAV_PATCH == 1
   if (!buffer || !size_ptr || *size_ptr <= 0) {
     return;
@@ -1118,6 +1120,11 @@ void patch_homeui_top_nav(unsigned char *buffer, int *size_ptr,
   const HomeUiPatchProfile *profile =
       find_homeui_patch_profile(hbc, hbc_file_length, hbc_version);
   if (!profile) {
+    if (ez::shellui::uses_nexhen_rnps_offsets(system_version) &&
+        hbc_version == 89 &&
+        ez::hermes::patch_hbc_homeui({hbc.data, hbc_file_length})) {
+      return;
+    }
     const bool has_homeui_markers = looks_like_homeui(hbc, hbc_file_length);
     if (has_homeui_markers) {
       if (!g_logged_unsupported_homeui_skip.exchange(
@@ -1284,5 +1291,6 @@ void patch_homeui_top_nav(unsigned char *buffer, int *size_ptr,
   (void)buffer;
   (void)size_ptr;
   (void)buffer_capacity;
+  (void)system_version;
 #endif
 }

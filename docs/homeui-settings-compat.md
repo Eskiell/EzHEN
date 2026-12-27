@@ -7,6 +7,49 @@ new firmware while preserving the current profile and strategy tables.
 Keep firmware checks in the compatibility tables, byte strategies, and tests
 rather than spreading them across hooks.
 
+## Runtime offsets on 14.x
+
+For 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42, an unknown Hermes 89
+bundle can use the offset resolution published by
+[nexHEN revision c8c04e5](https://github.com/ItsJokerZz/nexHEN/tree/c8c04e5f5341e568cd44eaf33918e67bade279f9/source/shellui/hbc).
+Existing fixed profiles remain the first choice.
+
+The reference defines Hermes layout offsets, then resolves the actual locations
+inside the loaded bundle. It does not publish an absolute 14.23 HomeUI address
+table. The adapted layout fields include:
+
+| Header field | Offset or size |
+|---|---:|
+| Header size | `0x80` |
+| File length | `0x20` |
+| Function count | `0x28` |
+| String-kind count | `0x2c` |
+| Identifier count | `0x30` |
+| String count | `0x34` |
+| Overflow-string count | `0x38` |
+| String-storage size | `0x3c` |
+| Array-buffer size | `0x50` |
+| Object-key-buffer size | `0x54` |
+| Object-value-buffer size | `0x58` |
+| Function-header size | `0x10` |
+
+HomeUI resolves the unique AppError factory, navigation-order array, string-table
+entries and object-property operands. It validates the expected 77-byte factory
+shape and stages every write before applying the existing EzHEN navigation slot.
+Settings resolves the stock label referenced by the unique
+`id_debug_settings` / `debug-settings` row. The existing routing remains in the
+ShellUI hooks. Successful patches log their resolved bundle-relative offsets.
+
+The resolver checks the magic, Hermes version, declared file length, section
+bounds and unique matches. Unsupported, malformed or ambiguous bundles remain
+unchanged. Older firmware continues to use its fixed compatibility profiles.
+
+The versions above are the exact release whitelist in
+`rnps_compatibility_policy.hpp`; a new release is added there on purpose so the
+resolver only runs where it has been exercised. The parser and relocated
+synthetic fixtures are covered by host tests; this does not establish execution
+on every physical firmware variant.
+
 ## Input file
 
 Each firmware dump requires at least two decrypted RNPS files:

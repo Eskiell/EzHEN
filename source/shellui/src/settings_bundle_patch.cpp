@@ -11,11 +11,13 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
 General Public License for more details. */
 
 #include "settings_bundle_patch.hpp"
+#include "settings_hermes_offsets.hpp"
+#include "rnps_compatibility_policy.hpp"
 
 #include "defs.h"
 #include <ez/debug_settings_route_policy.hpp>
 #include <ez/platform.h>
-#include <sha1.hpp>
+#include <ez/sha1.h>
 
 #include <atomic>
 #include <stddef.h>
@@ -256,15 +258,13 @@ static bool validate_hermes_settings(const BundleView &hbc,
 static void update_hermes_footer_sha1(const BundleView &hbc,
                                       size_t file_length) {
   const size_t footer_offset = file_length - kHbcFooterSha1Size;
-  SHA1_CTX context;
-  SHA1Init(&context);
-  SHA1Update(&context, hbc.data, static_cast<uint32_t>(footer_offset));
-  SHA1Final(hbc.data + footer_offset, &context);
+  sha1_hash(hbc.data, footer_offset, hbc.data + footer_offset);
 }
 
 } // namespace
 
-void patch_settings_bundle(unsigned char *buffer, int size) {
+void patch_settings_bundle(unsigned char *buffer, int size,
+                            uint32_t system_version) {
   if (!buffer || size <= 0) {
     return;
   }
@@ -294,8 +294,23 @@ void patch_settings_bundle(unsigned char *buffer, int size) {
 
   BundleView hbc = {};
   size_t file_length = 0;
-  if (!locate_hermes_payload(buffer, static_cast<size_t>(size), &hbc) ||
-      !validate_hermes_settings(hbc, &file_length)) {
+  if (!locate_hermes_payload(buffer, static_cast<size_t>(size), &hbc)) {
+    return;
+  }
+  if (!validate_hermes_settings(hbc, &file_length)) {
+    size_t label_offset = 0;
+    if (!ez::shellui::uses_nexhen_rnps_offsets(system_version) ||
+        !ez::hermes::resolve_settings_label({hbc.data, hbc.size}, &label_offset))
+      return;
+    const int label_count = apply_equal_length_patch(
+        hbc, label_offset, kHermesOldLabel, kHermesNewLabel,
+        sizeof(kHermesOldLabel));
+    if (label_count != 0) {
+      file_length = read_u32le(hbc.data + kHbcFileLengthOffset);
+      update_hermes_footer_sha1(hbc, file_length);
+      LOG_INFO("settings_bundle_patch: nexHEN-resolved label offset=0x%llx",
+               (unsigned long long)label_offset);
+    }
     return;
   }
 

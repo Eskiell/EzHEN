@@ -1,5 +1,8 @@
 #include <cstdio>
 
+extern "C" int test_hermes_nav_patch_suite(void);
+extern "C" int test_settings_hermes_offsets_suite(void);
+
 extern "C" int test_cheat_utils_suite(void);
 extern "C" int test_cheat_parsers_suite(void);
 extern "C" int test_cheat_repository_suite(void);
@@ -62,6 +65,8 @@ extern "C" int test_settings_page_update_suite(void);
 
 int main() {
   int failures = 0;
+  failures += test_hermes_nav_patch_suite();
+  failures += test_settings_hermes_offsets_suite();
 
   failures += test_cheat_utils_suite();
   failures += test_cheat_parsers_suite();
