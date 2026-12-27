@@ -10,15 +10,16 @@ code here makes `source/` exclusively first-party code.
 | [`cheat_support/`](cheat_support/) | Vendored source | AES, base64, miniz and SHA-256 used by cheat parsers |
 | [`keystone/`](keystone/) | Headers + prebuilt archive | ShnExt assembly support |
 | [`sha1/`](sha1/) | Vendored source | SHA-1 implementation used by ShellUI patch hashing |
-| [`kstuff-ng/`](kstuff-ng/) | Pinned upstream submodule | Source for the embedded kstuff-ng v1.05 release payload |
+| [`kstuff-ng/`](kstuff-ng/) | Pinned upstream submodule | Source for the embedded kstuff-ng-p2k v1.06.1 release payload |
 | [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus/releases/tag/1.7beta12) | Verified release ELF | Standalone game mounting service, started after kstuff-ng |
 
 Third-party file names retain their upstream spelling even when it differs
 from the project's snake_case convention. This keeps upstream updates easy to
 review.
 
-`scripts/sync_dependencies.sh` downloads the official kstuff-ng v1.05 and
-ShadowMountPlus 1.7beta12 release ELFs into `.cache/dependencies/` and verifies
+`scripts/sync_dependencies.sh` downloads the pinned kstuff-ng-p2k v1.06.1
+(unified PS5 1.00-14.42) and ShadowMountPlus 1.7beta12 release ELFs into
+`.cache/dependencies/` and verifies
 their pinned SHA-256 values before the build embeds them. The `kstuff-ng/`
 submodule pins its upstream source revision.
 Generated blobs do not belong in `source/`.
@@ -42,4 +43,4 @@ rebuild the static archive with `scripts/build_keystone_ps5.sh`.
 
 [ps5-payload-dev/elfldr](https://github.com/ps5-payload-dev/elfldr) on port 9021
 is supplied by the runtime environment for the initial bootstrap. The build
-embeds kstuff-ng and loads it only when its capability is not already active.
+embeds kstuff-ng-p2k and loads it only when its capability is not already active.
