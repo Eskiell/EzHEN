@@ -4,9 +4,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CACHE="${EZHEN_CACHE_DIR:-${ROOT}/.cache/dependencies}"
-VERSION="v1.05"
-SHA256="9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf"
-URL="https://github.com/EchoStretch/kstuff-ng/releases/download/${VERSION}/kstuff.elf"
+VERSION="v1.06-p2k.1"
+SHA256="1f534836ca24a13cd904f239e2c197313e72277a782441e849c74e952f722b76"
+URL="https://github.com/Pharaoh2k/kstuff-ng-p2k/releases/download/${VERSION}/kstuff-ng-p2k-1.06.1.elf"
 SMP_VERSION="1.7beta12"
 SMP_SHA256="8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd"
 SMP_URL="https://github.com/drakmor/ShadowMountPlus/releases/download/${SMP_VERSION}/shadowmountplus.elf"
@@ -15,7 +15,8 @@ VERIFY_ONLY=0
 
 usage() {
   cat <<HELP
-Stage the official kstuff-ng ${VERSION} and ShadowMountPlus ${SMP_VERSION} ELFs.
+Stage the pinned kstuff-ng-p2k ${VERSION} (unified build for PS5 1.00
+through 14.42) and ShadowMountPlus ${SMP_VERSION} ELFs.
 
 The source revision is pinned in third_party/kstuff-ng. The release ELF is
 verified against a checksum recorded in this script before it is embedded.

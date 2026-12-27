@@ -243,18 +243,18 @@ static bool ensure_kstuff_loaded(void) {
     LOG_ERROR("Embedded kstuff-ng payload is missing or invalid");
     return false;
   }
-  LOG_INFO("Loading embedded kstuff-ng (%u bytes) via :%u", kstuff_size,
-           ELFLDR_REMOTE_PORT);
+  LOG_INFO("Loading embedded kstuff-ng-p2k v1.06.1 (%u bytes, PS5 1.00-14.42) via :%u",
+           kstuff_size, ELFLDR_REMOTE_PORT);
   if (!elfldr_remote_send_bytes_to(ELFLDR_REMOTE_PORT, kstuff_start,
                                    kstuff_size)) {
-    LOG_ERROR("Failed to send embedded kstuff-ng to external loader");
+    LOG_ERROR("Failed to send embedded kstuff-ng-p2k to external loader");
     return false;
   }
   if (!wait_kstuff_ready(30000)) {
-    LOG_ERROR("kstuff-ng was sent, but its capability did not become active");
+    LOG_ERROR("kstuff-ng-p2k was sent, but its capability did not become active");
     return false;
   }
-  LOG_INFO("Embedded kstuff-ng is active");
+  LOG_INFO("Embedded kstuff-ng-p2k is active");
   return true;
 }
 

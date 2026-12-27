@@ -10,7 +10,8 @@ See the [detailed guide](README_DETAILED.md) for features, configuration, and ru
 - `rsvg-convert` or ImageMagick for SVG icon conversion
 - Git and network access for dependencies fetched by the build scripts
 
-The build downloads and verifies the official kstuff-ng v1.05 ELF, then embeds it in `EzHEN.elf`. The corresponding source revision is pinned as `third_party/kstuff-ng`. At startup, an existing kstuff instance is kept; otherwise the embedded ELF is launched through the external loader on port 9021.
+The build downloads and verifies the pinned kstuff-ng-p2k v1.06.1 ELF (unified
+build covering PS5 firmware 1.00 through 14.42), then embeds it in `EzHEN.elf`. The corresponding source revision is pinned as `third_party/kstuff-ng`. At startup, an existing kstuff instance is kept; otherwise the embedded ELF is launched through the external loader on port 9021.
 
 Set `PS5_PAYLOAD_SDK` to the SDK directory, then run the build script from the repository root:
 
@@ -19,7 +20,7 @@ export PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk
 ./scripts/build.sh --release --jobs 8
 ```
 
-The script configures the PS5 targets, stages required external dependencies and the verified kstuff-ng payload, and builds the payloads in dependency order. Run `./scripts/build.sh --help` for build type, directory, cache, and partial-build options. Dependency details are in [third_party/README.md](third_party/README.md).
+The script configures the PS5 targets, stages required external dependencies and the verified kstuff-ng-p2k payload, and builds the payloads in dependency order. Run `./scripts/build.sh --help` for build type, directory, cache, and partial-build options. Dependency details are in [third_party/README.md](third_party/README.md).
 
 For a container build with the SDK and toolchain supplied by the Docker image:
 
